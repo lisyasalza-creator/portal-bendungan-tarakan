@@ -163,10 +163,9 @@ menyimpan hash IP, bukan alamat IP mentah.
 
 7. Pastikan Apache dan MySQL berjalan, lalu buka:
 
-   ```text
-   http://localhost/pemweb-obe/
-   ```
-
+  ## Deployment
+    - **URL Aplikasi (Live):** `https://portal-bendungan-tarakan.infinityfreeapp.com`
+    - **Mode Fallback Lokal:** `http://localhost/pemweb-obe/` (Laragon 5 + PHP 8.4 + MySQL)
    Halaman login admin tersedia di
    [`login.html`](login.html). Setelah login, fitur admin tersedia melalui menu.
    Peta dan grafik memerlukan koneksi internet untuk memuat ubin OpenStreetMap,
@@ -174,12 +173,22 @@ menyimpan hash IP, bukan alamat IP mentah.
 
 ## Dokumentasi dan pengujian
 
-- [Dokumentasi API](docs/api.md) — metode, autentikasi/CSRF, parameter, contoh
-  JSON, dan status error untuk endpoint HTTP.
-- [Rencana uji](TEST_PLAN.md) — matriks skenario beserta status aktual; baris
-  yang belum diuji ditandai secara eksplisit.
-- [Log penggunaan AI](AI_USAGE_LOG.md) — ringkasan bantuan AI, verifikasi, dan
-  ruang untuk keputusan akhir mahasiswa.
+- [Checklist Definition of Done](docs/DEFINITION_OF_DONE.md)
+- [Catatan Peer Review](docs/PEER_REVIEW.md)
+- [Entity Relationship Diagram (ERD)](docs/erd.md)
+- [Dokumentasi API](docs/api.md)
+- [Panduan Pengguna (User Guide)](docs/user-guide.md)
+- [Checklist Keamanan (Security Checklist)](docs/security-checklist.md)
+- [Laporan Hasil Pengujian (Test Report)](docs/test-report.md)
+- [Rencana Pengujian (Test Plan)](TEST_PLAN.md)
+- [Log Penggunaan AI](AI_USAGE_LOG.md)
+
+## Kontributor
+- **Alisya Salza Nabilla** (NPM 2440304011) — Program Studi Teknik Komputer, Fakultas Teknik, Universitas Borneo Tarakan
+
+## Lisensi & Sumber Aset
+- **Lisensi:** Digunakan untuk keperluan akademik Mata Kuliah Pemrograman Web (`26TJ43127`), Universitas Borneo Tarakan. Dependensi PHPMailer berada di bawah lisensi LGPL-2.1.
+- **Sumber Aset:** Foto dokumentasi fasilitas IPA/bendungan (`images/`) dan rekaman demo pemantauan (`cctv/video-binalatung.mp4`) merupakan aset dokumentasi proyek; peta menggunakan ubin OpenStreetMap melalui Leaflet CDN, dan grafik menggunakan Chart.js CDN.
 
 Jalankan pengujian melalui Laragon lokal dengan database demo yang disiapkan.
 Hindari pengujian operasi CRUD terhadap data operasional.
