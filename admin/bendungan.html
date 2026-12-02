@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Kelola data bendungan Portal Bendungan Tarakan" />
+    <title>Data Bendungan - Admin Portal Bendungan Tarakan</title>
+    <link rel="stylesheet" href="../css/admin.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+  </head>
+  <body class="halaman-admin" data-judul="Data bendungan">
+    <a class="lewati" href="#utama">Lewati ke konten utama</a>
+    <div class="admin-app">
+      <aside class="admin-sidebar" id="sidebar-admin">
+        <a class="admin-logo" href="dashboard.html">
+          <img src="../images/logo.jpg" alt="" width="40" height="40" />
+          <span>Portal Bendungan</span>
+        </a>
+        <nav class="sidebar-nav" aria-label="Navigasi admin">
+          <a href="dashboard.html"><span class="sidebar-ikon" aria-hidden="true">▦</span><span>Ringkasan</span></a>
+          <a href="laporan.html"><span class="sidebar-ikon" aria-hidden="true">▤</span><span>Laporan</span></a>
+          <a href="bendungan.html" aria-current="page"><span class="sidebar-ikon" aria-hidden="true">▥</span><span>Bendungan</span></a>
+          <a href="riwayat.html"><span class="sidebar-ikon" aria-hidden="true">⌁</span><span>Riwayat bulanan</span></a>
+          <a href="pengaturan.html"><span class="sidebar-ikon" aria-hidden="true">⚙</span><span>Pengaturan</span></a>
+        </nav>
+        <div class="sidebar-bawah">
+          <button type="button" class="tombol-ciutkan" id="ciutkan-sidebar" aria-expanded="true" aria-label="Ciutkan sidebar">
+            <span class="sidebar-ikon" aria-hidden="true">⇤</span><span>Ciutkan sidebar</span>
+          </button>
+        </div>
+      </aside>
+      <button type="button" class="admin-overlay" id="overlay-sidebar" aria-label="Tutup navigasi" hidden></button>
+      <div class="admin-main">
+        <header class="admin-topbar">
+          <button type="button" class="tombol-menu-admin" id="buka-sidebar" aria-label="Buka navigasi" aria-expanded="false" aria-controls="sidebar-admin">☰</button>
+          <p class="judul-topbar" id="judul-topbar" aria-hidden="true"></p>
+          <label class="pencarian-cepat"><span aria-hidden="true">⌕</span><input type="search" id="pencarian-cepat" placeholder="Cari laporan..." aria-label="Pencarian cepat laporan" /></label>
+          <div class="topbar-aksi">
+            <button type="button" class="tombol-topbar" id="tema-toggle" aria-label="Ganti tema" title="Ganti tema">◐</button>
+            <button type="button" class="tombol-topbar tombol-notifikasi" id="notifikasi-baru" aria-label="Laporan baru" title="Laporan baru">♧<span class="badge-notifikasi" id="jumlah-baru">0</span></button>
+            <div class="profil-wrap">
+              <button type="button" class="profil-tombol" id="profil-toggle" aria-expanded="false" aria-controls="menu-profil">
+                <span class="avatar-inisial" id="avatar-admin">A</span>
+                <span class="profil-nama"><span id="nama-admin">Admin</span><span>Administrator</span></span>
+              </button>
+              <div class="profil-menu" id="menu-profil" hidden>
+                <p id="email-admin"></p>
+                <a href="pengaturan.html">Pengaturan profil</a>
+                <button type="button" class="tombol-keluar" id="keluar-admin">Keluar dari akun</button>
+              </div>
+            </div>
+          </div>
+        </header>
+        <main class="admin-konten" id="utama">
+          <section aria-labelledby="judul-halaman">
+            <div class="sapaan-admin">
+              <div>
+                <h1 id="judul-halaman">Kelola bendungan</h1>
+                <p>Perbarui lokasi dan kondisi bendungan yang dipantau.</p>
+              </div>
+              <button type="button" class="admin-tombol" id="bendungan-baru">Tambah bendungan</button>
+            </div>
+            <p class="admin-loading" id="status-bendungan" aria-live="polite">Memuat data bendungan...</p>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Nama</th>
+                    <th scope="col">Wilayah</th>
+                    <th scope="col">Tipe</th>
+                    <th scope="col">Volume</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="baris-bendungan"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="admin-bagian admin-kartu" aria-labelledby="judul-form-bendungan" id="bagian-form-bendungan" hidden>
+            <h2 id="judul-form-bendungan">Tambah bendungan</h2>
+            <form class="admin-form" id="form-bendungan" novalidate>
+              <input type="hidden" id="bendungan-id" />
+              <div><label for="nama-bendungan">Nama bendungan</label><input id="nama-bendungan" required maxlength="160" /></div>
+              <div><label for="wilayah-bendungan">Wilayah</label><input id="wilayah-bendungan" required maxlength="120" /></div>
+              <div><label for="tipe-bendungan">Tipe</label><select id="tipe-bendungan" required><option value="Bendungan">Bendungan</option><option value="Embung">Embung</option></select></div>
+              <div><label for="status-bendungan-form">Status</label><select id="status-bendungan-form" required><option value="Baik">Baik</option><option value="Perlu Cek">Perlu Cek</option></select></div>
+              <div><label for="kapasitas">Kapasitas (unit)</label><input id="kapasitas" type="number" min="0.01" step="0.01" required /></div>
+              <div><label for="volume-maks">Volume maksimum (m³)</label><input id="volume-maks" type="number" min="0.01" step="0.01" required /></div>
+              <div><label for="volume-tampungan">Volume tampungan (m³)</label><input id="volume-tampungan" type="number" min="0" step="0.01" required /></div>
+              <div><label for="tinggi-muka-air">Tinggi muka air (m)</label><input id="tinggi-muka-air" type="number" min="0" step="0.01" required /></div>
+              <div><label for="kekeruhan">Kekeruhan (NTU)</label><input id="kekeruhan" type="number" min="0" step="0.01" required /></div>
+              <div><label for="ph-bendungan">pH</label><input id="ph-bendungan" type="number" min="0" max="14" step="0.01" required /></div>
+              <div><label for="latitude">Latitude</label><input id="latitude" type="number" min="-90" max="90" step="0.0000001" required /></div>
+              <div><label for="longitude">Longitude</label><input id="longitude" type="number" min="-180" max="180" step="0.0000001" required /></div>
+              <div class="lebar-penuh">
+                <label for="cctv-url">URL CCTV (opsional)</label>
+                <input
+                  id="cctv-url"
+                  type="text"
+                  inputmode="url"
+                  maxlength="500"
+                  placeholder="https://... atau cctv/video-binalatung.mp4"
+                />
+              </div>
+              <div>
+                <label for="cctv-tipe">Jenis tampilan CCTV</label>
+                <select id="cctv-tipe">
+                  <option value="">Tidak ada CCTV</option>
+                  <option value="embed">Embed</option>
+                  <option value="gambar">Gambar (snapshot)</option>
+                  <option value="video">Video</option>
+                </select>
+              </div>
+              <div class="lebar-penuh">
+                <label class="admin-checkbox" for="cctv-publik">
+                  <input id="cctv-publik" type="checkbox" />
+                  Tampilkan ke publik
+                </label>
+                <p class="info-admin">
+                  Rekaman kamera bisa sensitif. Aktifkan hanya jika boleh dilihat publik.
+                </p>
+              </div>
+              <div class="lebar-penuh">
+                <p class="info-admin">Klik peta untuk memilih koordinat bendungan.</p>
+                <div class="peta-admin" id="peta-pilih-koordinat" aria-label="Peta pilih koordinat"></div>
+              </div>
+              <div class="lebar-penuh">
+                <button class="admin-tombol" type="submit" id="simpan-bendungan">Simpan data</button>
+                <button class="admin-tombol sekunder" type="button" id="batal-bendungan">Batal</button>
+              </div>
+            </form>
+          </section>
+        </main>
+        <footer class="admin-footer">&copy; 2026 Portal Bendungan Kota Tarakan</footer>
+      </div>
+    </div>
+    <div class="admin-toast" id="toast-admin" role="status" aria-live="polite" hidden></div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script type="module" src="../js/admin/bendungan.js"></script>
+  </body>
+</html>

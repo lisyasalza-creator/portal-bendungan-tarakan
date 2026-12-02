@@ -1,0 +1,21 @@
+# Rahasia
+/.env
+!.env.example
+
+# Dependensi (dibuat ulang dengan: composer install)
+/vendor/
+
+# Skrip sementara / berisi password
+tes_*.php
+reset_lokal.php
+
+# Berkas sisa
+vendor.zip
+/phpmailer/
+
+# Sampah editor dan sistem
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

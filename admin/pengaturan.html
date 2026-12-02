@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Atur profil dan keamanan akun admin" />
+    <title>Pengaturan Admin - Portal Bendungan Tarakan</title>
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body class="halaman-admin" data-judul="Pengaturan">
+    <a class="lewati" href="#utama">Lewati ke konten utama</a>
+    <div class="admin-app">
+      <aside class="admin-sidebar" id="sidebar-admin">
+        <a class="admin-logo" href="dashboard.html"><img src="../images/logo.jpg" alt="" width="40" height="40" /><span>Portal Bendungan</span></a>
+        <nav class="sidebar-nav" aria-label="Navigasi admin">
+          <a href="dashboard.html"><span class="sidebar-ikon" aria-hidden="true">▦</span><span>Ringkasan</span></a>
+          <a href="laporan.html"><span class="sidebar-ikon" aria-hidden="true">▤</span><span>Laporan</span></a>
+          <a href="bendungan.html"><span class="sidebar-ikon" aria-hidden="true">▥</span><span>Bendungan</span></a>
+          <a href="riwayat.html"><span class="sidebar-ikon" aria-hidden="true">⌁</span><span>Riwayat bulanan</span></a>
+          <a href="pengaturan.html" aria-current="page"><span class="sidebar-ikon" aria-hidden="true">⚙</span><span>Pengaturan</span></a>
+        </nav>
+        <div class="sidebar-bawah">
+          <button type="button" class="tombol-ciutkan" id="ciutkan-sidebar" aria-expanded="true" aria-label="Ciutkan sidebar"><span class="sidebar-ikon" aria-hidden="true">⇤</span><span>Ciutkan sidebar</span></button>
+        </div>
+      </aside>
+      <button type="button" class="admin-overlay" id="overlay-sidebar" aria-label="Tutup navigasi" hidden></button>
+      <div class="admin-main">
+        <header class="admin-topbar">
+          <button type="button" class="tombol-menu-admin" id="buka-sidebar" aria-label="Buka navigasi" aria-expanded="false" aria-controls="sidebar-admin">☰</button>
+          <p class="judul-topbar" id="judul-topbar" aria-hidden="true"></p>
+          <label class="pencarian-cepat"><span aria-hidden="true">⌕</span><input type="search" id="pencarian-cepat" placeholder="Cari laporan..." aria-label="Pencarian cepat laporan" /></label>
+          <div class="topbar-aksi">
+            <button type="button" class="tombol-topbar" id="tema-toggle" aria-label="Ganti tema" title="Ganti tema">◐</button>
+            <button type="button" class="tombol-topbar tombol-notifikasi" id="notifikasi-baru" aria-label="Laporan baru" title="Laporan baru">♧<span class="badge-notifikasi" id="jumlah-baru">0</span></button>
+            <div class="profil-wrap">
+              <button type="button" class="profil-tombol" id="profil-toggle" aria-expanded="false" aria-controls="menu-profil"><span class="avatar-inisial" id="avatar-admin">A</span><span class="profil-nama"><span id="nama-admin">Admin</span><span>Administrator</span></span></button>
+              <div class="profil-menu" id="menu-profil" hidden><p id="email-admin"></p><a href="pengaturan.html">Pengaturan profil</a><button type="button" class="tombol-keluar" id="keluar-admin">Keluar dari akun</button></div>
+            </div>
+          </div>
+        </header>
+        <main class="admin-konten" id="utama">
+          <section aria-labelledby="judul-halaman">
+            <div class="sapaan-admin">
+              <div><h1 id="judul-halaman">Profil admin</h1><p>Kelola informasi akun dan keamanan password.</p></div>
+            </div>
+            <form class="admin-form admin-kartu" id="form-pengaturan" novalidate>
+              <div><label for="nama-profil">Nama</label><input id="nama-profil" autocomplete="name" required maxlength="120" /></div>
+              <div><label for="email-profil">Email</label><input id="email-profil" type="email" autocomplete="email" required maxlength="190" /></div>
+              <div class="lebar-penuh"><h2>Ganti password</h2><p>Kosongkan password baru jika hanya ingin memperbarui profil.</p></div>
+              <div><label for="password-lama">Password lama</label><input id="password-lama" type="password" autocomplete="current-password" required /></div>
+              <div><label for="password-baru">Password baru (minimal 10 karakter)</label><input id="password-baru" type="password" autocomplete="new-password" minlength="10" /></div>
+              <div class="lebar-penuh"><button class="admin-tombol" type="submit" id="simpan-profil">Simpan perubahan</button><p id="status-pengaturan" aria-live="polite"></p></div>
+            </form>
+          </section>
+        </main>
+        <footer class="admin-footer">&copy; 2026 Portal Bendungan Kota Tarakan</footer>
+      </div>
+    </div>
+    <div class="admin-toast" id="toast-admin" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="../js/admin/pengaturan.js"></script>
+  </body>
+</html>

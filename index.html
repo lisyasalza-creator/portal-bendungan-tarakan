@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Pantauan kondisi bendungan dan embung di Kota Tarakan">
+  <title>Beranda - Portal Bendungan Tarakan</title>
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+  <a class="lewati" href="#utama">Lewati ke konten utama</a>
+  <header class="atas">
+    <div class="wadah atas-isi">
+      <a class="merek" href="index.html">
+        <img src="images/logo.jpg" alt="" width="36" height="36">
+        <span>Portal Bendungan Tarakan</span>
+      </a>
+      <button
+        type="button"
+        class="tombol-menu"
+        id="tombol-menu"
+        aria-label="Buka menu"
+        aria-expanded="false"
+        aria-controls="navigasi-utama"
+      >
+        ☰
+      </button>
+      <nav id="navigasi-utama" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="bendungan.html">Data Bendungan</a>
+        <a href="pengaduan.html">Pengaduan</a>
+        <a href="login.html">Login Admin</a>
+      </nav>
+      <button type="button" id="tombol-tema">Ganti tema</button>
+    </div>
+  </header>
+  <main id="utama" class="wadah">
+    <section class="hero" aria-labelledby="judul">
+      <article>
+        <h1 id="judul">Portal Informasi & Monitoring Air Kota Tarakan</h1>
+        <p>Lihat status, volume tampungan, dan kualitas air bendungan serta embung. Ada gangguan di sekitar kamu? Laporkan lewat portal ini.</p>
+        <p class="aksi-hero">
+          <a class="tombol" href="bendungan.html">Jelajahi Bendungan</a>
+          <a class="tautan-hero" href="lapor.html">Buat Laporan Gangguan</a>
+        </p>
+      </article>
+    </section>
+
+    <section aria-labelledby="h-ringkasan">
+      <h2 id="h-ringkasan">Ringkasan hari ini</h2>
+      <div class="ringkasan memuat" id="ringkasan" aria-live="polite">
+        <p class="info">Memuat data...</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-perhatian">
+      <h2 id="h-perhatian">Perlu dicek</h2>
+      <div class="daftar" id="daftar-perhatian"></div>
+      <p><a href="bendungan.html">Lihat semua bendungan</a></p>
+    </section>
+
+    <section aria-labelledby="h-cara">
+      <h2 id="h-cara">Cara memakai portal</h2>
+      <ol class="langkah">
+        <li><strong>Cari bendungan.</strong> Ketik nama atau wilayah di halaman Data Bendungan.</li>
+        <li><strong>Cek statusnya.</strong> Buka detail untuk lihat kapasitas, kekeruhan, dan pH.</li>
+        <li><strong>Laporkan gangguan.</strong> Isi formulir pengaduan kalau ada masalah di lapangan.</li>
+      </ol>
+    </section>
+  </main>
+  <footer>
+    <div class="wadah"><p>&copy; 2026 Portal Bendungan Kota Tarakan - Alisya Salza Nabilla</p></div>
+  </footer>
+  <script type="module" src="js/pages/beranda.js"></script>
+</body>
+</html>

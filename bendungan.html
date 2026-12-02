@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Portal Informasi & Monitoring Kota Tarakan"
+    />
+    <title>Data Bendungan - Portal Bendungan Tarakan</title>
+    <link rel="stylesheet" href="css/style.css?v=2" />
+  </head>
+  <body>
+    <a class="lewati" href="#utama">Lewati ke konten utama</a>
+    <header class="atas">
+      <div class="wadah atas-isi">
+        <a class="merek" href="index.html">
+          <img src="images/logo.jpg" alt="" width="36" height="36" />
+          <span>Portal Bendungan Tarakan</span>
+        </a>
+        <button
+          type="button"
+          class="tombol-menu"
+          id="tombol-menu"
+          aria-label="Buka menu"
+          aria-expanded="false"
+          aria-controls="navigasi-utama"
+        >
+          ☰
+        </button>
+        <nav id="navigasi-utama" aria-label="Navigasi utama">
+          <a href="index.html">Beranda</a>
+          <a href="bendungan.html">Data Bendungan</a>
+          <a href="pengaduan.html">Pengaduan</a>
+          <a href="login.html">Login Admin</a>
+        </nav>
+        <button type="button" id="tombol-tema">Ganti tema</button>
+      </div>
+    </header>
+    <main id="utama" class="wadah">
+      <section aria-labelledby="judul">
+        <h1 id="judul">Data Bendungan dan Embung</h1>
+        <p class="info">
+          Kondisi terkini bendungan dan embung di Kota Tarakan.
+        </p>
+
+        <article>
+          <div class="kontrol">
+          <div class="cari-kolom">
+            <label for="input-cari">Cari nama atau wilayah</label>
+            <input
+              type="search"
+              id="input-cari"
+              placeholder="Contoh: Binalatung"
+            />
+          </div>
+          <div>
+            <span id="label-filter" class="info">Status</span>
+            <div class="filter" role="group" aria-labelledby="label-filter">
+              <button
+                type="button"
+                class="tombol garis"
+                data-filter="Semua"
+                aria-pressed="true"
+              >
+                Semua
+              </button>
+              <button
+                type="button"
+                class="tombol garis"
+                data-filter="Baik"
+                aria-pressed="false"
+              >
+                Baik
+              </button>
+              <button
+                type="button"
+                class="tombol garis"
+                data-filter="Perlu Cek"
+                aria-pressed="false"
+              >
+                Perlu Cek
+              </button>
+            </div>
+          </div>
+          <div class="limit-kolom">
+            <label for="pilih-limit">Tampilkan</label>
+            <select id="pilih-limit">
+              <option value="2">2 item</option>
+              <option value="4">4 item</option>
+              <option value="8">8 item</option>
+            </select>
+          </div>
+          </div>
+
+          <p class="info memuat" id="info-hasil" aria-live="polite">Memuat data...</p>
+          <div class="daftar" id="daftar-bendungan"></div>
+        </article>
+      </section>
+
+    </main>
+    <footer>
+      <div class="wadah">
+        <p>&copy; 2026 Portal Bendungan Kota Tarakan - Alisya Salza Nabilla</p>
+      </div>
+    </footer>
+    <script type="module" src="js/pages/bendungan.js"></script>
+  </body>
+</html>

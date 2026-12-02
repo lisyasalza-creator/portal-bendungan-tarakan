@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Kirim laporan gangguan bendungan dengan lokasi di peta"
+    />
+    <title>Buat Laporan - Portal Bendungan Tarakan</title>
+    <link rel="stylesheet" href="css/style.css?v=2" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+  </head>
+  <body>
+    <a class="lewati" href="#utama">Lewati ke konten utama</a>
+    <header class="atas">
+      <div class="wadah atas-isi">
+        <a class="merek" href="index.html">
+          <img src="images/logo.jpg" alt="" width="36" height="36" />
+          <span>Portal Bendungan Tarakan</span>
+        </a>
+        <button
+          type="button"
+          class="tombol-menu"
+          id="tombol-menu"
+          aria-label="Buka menu"
+          aria-expanded="false"
+          aria-controls="navigasi-utama"
+        >
+          ☰
+        </button>
+        <nav id="navigasi-utama" aria-label="Navigasi utama">
+          <a href="index.html">Beranda</a>
+          <a href="bendungan.html">Data Bendungan</a>
+          <a href="pengaduan.html">Pengaduan</a>
+          <a href="login.html">Login Admin</a>
+        </nav>
+        <button type="button" id="tombol-tema">Ganti tema</button>
+      </div>
+    </header>
+    <main id="utama" class="wadah">
+      <section aria-labelledby="judul">
+        <h1 id="judul">Buat Laporan</h1>
+        <p class="info">
+          Letakkan pin pada lokasi gangguan. Lokasi dan jenis gangguan wajib
+          diisi; nama, kontak, dan keterangan bersifat opsional.
+        </p>
+
+        <!-- Formulir membungkus seluruh bagian kiri dan kanan secara utuh -->
+        <form id="form-laporan" novalidate>
+          <div class="form-lokasi">
+            <article class="kartu-form">
+              <h2>1. Tentukan lokasi</h2>
+              <button type="button" class="tombol garis" id="gunakan-lokasi">
+                Gunakan lokasi saya
+              </button>
+              <span class="error" id="error-lokasi"></span>
+              <p class="info" id="status-lokasi" aria-live="polite">
+                Klik peta untuk menandai lokasi kejadian.
+              </p>
+              <p id="bendungan-terdekat" aria-live="polite">
+                Bendungan terdekat: belum ditentukan
+              </p>
+              <label for="pilih-bendungan">Bendungan / embung</label>
+              <select id="pilih-bendungan" required>
+                <option value="">Memuat daftar bendungan...</option>
+              </select>
+              <span class="error" id="error-bendungan"></span>
+              <div
+                id="peta-laporan"
+                class="peta peta-laporan"
+                aria-label="Pilih lokasi gangguan pada peta"
+              ></div>
+            </article>
+
+            <article class="kartu-form">
+              <h2>2. Jelaskan gangguan</h2>
+              <fieldset class="pilihan-gangguan">
+                <legend>Jenis gangguan <span aria-hidden="true">*</span></legend>
+                <div class="pilihan-grid">
+                  <label class="pilihan-kartu">
+                    <input type="radio" name="jenis" value="Air keruh" />
+                    <span aria-hidden="true"></span>
+                    <span>Air keruh</span>
+                  </label>
+                  <label class="pilihan-kartu">
+                    <input type="radio" name="jenis" value="Air mati" />
+                    <span aria-hidden="true"></span>
+                    <span>Air mati</span>
+                  </label>
+                  <label class="pilihan-kartu">
+                    <input type="radio" name="jenis" value="Kebocoran" />
+                    <span aria-hidden="true"></span>
+                    <span>Kebocoran</span>
+                  </label>
+                  <label class="pilihan-kartu">
+                    <input
+                      type="radio"
+                      name="jenis"
+                      value="Kerusakan fasilitas"
+                    />
+                    <span aria-hidden="true"></span>
+                    <span>Kerusakan fasilitas</span>
+                  </label>
+                  <label class="pilihan-kartu">
+                    <input type="radio" name="jenis" value="Lainnya" />
+                    <span aria-hidden="true"></span>
+                    <span>Lainnya</span>
+                  </label>
+                </div>
+                <span class="error" id="error-jenis"></span>
+              </fieldset>
+              <p>
+                <label for="waktu-kejadian">Tanggal dan jam kejadian</label>
+                <input
+                  type="datetime-local"
+                  id="waktu-kejadian"
+                  name="waktu_kejadian"
+                  required
+                  aria-describedby="error-waktu"
+                />
+                <span class="error" id="error-waktu"></span>
+              </p>
+              <p>
+                <label for="keterangan">Keterangan (opsional)</label>
+                <textarea
+                  id="keterangan"
+                  name="keterangan"
+                  rows="3"
+                  maxlength="300"
+                  aria-describedby="hitung-keterangan error-keterangan"
+                ></textarea>
+                <span class="info" id="hitung-keterangan">0 / 300 karakter</span>
+                <span class="error" id="error-keterangan"></span>
+              </p>
+              <p>
+                <label for="nama-pelapor">Nama (opsional)</label>
+                <input
+                  type="text"
+                  id="nama-pelapor"
+                  name="nama_pelapor"
+                  maxlength="120"
+                  autocomplete="name"
+                />
+              </p>
+              <p>
+                <label for="kontak">Kontak (opsional)</label>
+                <input
+                  type="text"
+                  id="kontak"
+                  name="kontak"
+                  maxlength="120"
+                  autocomplete="tel"
+                />
+              </p>
+              <p>
+                <label for="email-pelapor">Email (opsional)</label>
+                <input
+                  type="email"
+                  id="email-pelapor"
+                  name="email_pelapor"
+                  maxlength="150"
+                  autocomplete="email"
+                  aria-describedby="bantuan-email error-email"
+                />
+                <span class="info" id="bantuan-email">
+                  Isi jika ingin menerima pemberitahuan saat status laporan
+                  berubah. Email hanya dipakai untuk notifikasi laporan ini.
+                </span>
+                <span class="error" id="error-email"></span>
+              </p>
+              <button type="submit" class="tombol" id="kirim-laporan">
+                Kirim laporan
+              </button>
+              <p class="status" id="status-form" aria-live="polite"></p>
+            </article>
+          </div>
+        </form>
+
+        <article id="pesan-sukses" class="sukses" hidden>
+          <h2>Terima kasih atas laporanmu</h2>
+          <p>Laporan berhasil diterima. Simpan kode tiket berikut:</p>
+          <p class="kode-tiket" id="kode-tiket"></p>
+          <a class="tombol" href="index.html">Kembali ke Beranda</a>
+        </article>
+      </section>
+    </main>
+    <footer>
+      <div class="wadah">
+        <p>&copy; 2026 Portal Bendungan Kota Tarakan - Alisya Salza Nabilla</p>
+      </div>
+    </footer>
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script type="module" src="js/pages/lapor.js"></script>
+  </body>
+</html>

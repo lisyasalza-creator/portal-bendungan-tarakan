@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Kelola laporan warga dan tindak lanjut gangguan bendungan"
+    />
+    <title>Manajemen Laporan - Admin Bendungan Tarakan</title>
+    <link rel="stylesheet" href="../css/admin.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+  </head>
+  <body class="halaman-admin" data-judul="Manajemen laporan">
+    <a class="lewati" href="#utama">Lewati ke konten utama</a>
+    <div class="admin-app">
+      <aside class="admin-sidebar" id="sidebar-admin">
+        <a class="admin-logo" href="dashboard.html">
+          <img src="../images/logo.jpg" alt="" width="40" height="40" />
+          <span>Portal Bendungan</span>
+        </a>
+        <nav class="sidebar-nav" aria-label="Navigasi admin">
+          <a href="dashboard.html"><span class="sidebar-ikon" aria-hidden="true">▦</span><span>Ringkasan</span></a>
+          <a href="laporan.html" aria-current="page"><span class="sidebar-ikon" aria-hidden="true">▤</span><span>Laporan</span></a>
+          <a href="bendungan.html"><span class="sidebar-ikon" aria-hidden="true">▥</span><span>Bendungan</span></a>
+          <a href="riwayat.html"><span class="sidebar-ikon" aria-hidden="true">⌁</span><span>Riwayat bulanan</span></a>
+          <a href="pengaturan.html"><span class="sidebar-ikon" aria-hidden="true">⚙</span><span>Pengaturan</span></a>
+        </nav>
+        <div class="sidebar-bawah">
+          <button type="button" class="tombol-ciutkan" id="ciutkan-sidebar" aria-expanded="true" aria-label="Ciutkan sidebar">
+            <span class="sidebar-ikon" aria-hidden="true">⇤</span><span>Ciutkan sidebar</span>
+          </button>
+        </div>
+      </aside>
+      <button type="button" class="admin-overlay" id="overlay-sidebar" aria-label="Tutup navigasi" hidden></button>
+      <div class="admin-main">
+        <header class="admin-topbar">
+          <button type="button" class="tombol-menu-admin" id="buka-sidebar" aria-label="Buka navigasi" aria-expanded="false" aria-controls="sidebar-admin">☰</button>
+          <p class="judul-topbar" id="judul-topbar" aria-hidden="true"></p>
+          <label class="pencarian-cepat">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" id="pencarian-cepat" placeholder="Cari laporan..." aria-label="Pencarian cepat laporan" />
+          </label>
+          <div class="topbar-aksi">
+            <button type="button" class="tombol-topbar" id="tema-toggle" aria-label="Ganti tema" title="Ganti tema">◐</button>
+            <button type="button" class="tombol-topbar tombol-notifikasi" id="notifikasi-baru" aria-label="Laporan baru" title="Laporan baru">♧<span class="badge-notifikasi" id="jumlah-baru">0</span></button>
+            <div class="profil-wrap">
+              <button type="button" class="profil-tombol" id="profil-toggle" aria-expanded="false" aria-controls="menu-profil">
+                <span class="avatar-inisial" id="avatar-admin">A</span>
+                <span class="profil-nama"><span id="nama-admin">Admin</span><span>Administrator</span></span>
+              </button>
+              <div class="profil-menu" id="menu-profil" hidden>
+                <p id="email-admin"></p>
+                <a href="pengaturan.html">Pengaturan profil</a>
+                <button type="button" class="tombol-keluar" id="keluar-admin">Keluar dari akun</button>
+              </div>
+            </div>
+          </div>
+        </header>
+        <main class="admin-konten" id="utama">
+          <section aria-labelledby="judul-halaman">
+            <div class="sapaan-admin">
+              <div><h1 id="judul-halaman">Manajemen laporan</h1><p>Telusuri, tindak lanjuti, dan ekspor laporan warga.</p></div>
+              <button type="button" class="admin-tombol sekunder" id="ekspor-csv">Ekspor CSV</button>
+            </div>
+            <div class="admin-kontrol filter-laporan">
+              <div class="filter-cari">
+                <label for="cari-laporan">Cari tiket, bendungan, jenis, atau pelapor</label>
+                <input type="search" id="cari-laporan" />
+              </div>
+              <div>
+                <label for="filter-status">Status</label>
+                <select id="filter-status">
+                  <option value="Semua">Semua status</option>
+                  <option value="Baru">Baru</option>
+                  <option value="Diproses">Diproses</option>
+                  <option value="Selesai">Selesai</option>
+                </select>
+              </div>
+              <div>
+                <label for="filter-jenis">Jenis</label>
+                <select id="filter-jenis"><option value="Semua">Semua jenis</option></select>
+              </div>
+              <div>
+                <label for="filter-bendungan">Bendungan</label>
+                <select id="filter-bendungan"><option value="Semua">Semua bendungan</option></select>
+              </div>
+              <div>
+                <label for="filter-mulai">Dari tanggal</label>
+                <input type="date" id="filter-mulai" />
+              </div>
+              <div>
+                <label for="filter-akhir">Sampai tanggal</label>
+                <input type="date" id="filter-akhir" />
+              </div>
+            </div>
+            <p class="admin-loading" id="status-laporan" aria-live="polite">Memuat daftar laporan...</p>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th scope="col" aria-sort="descending"><button type="button" data-urut="kode_tiket">Kode tiket</button></th>
+                    <th scope="col"><button type="button" data-urut="bendungan">Bendungan</button></th>
+                    <th scope="col"><button type="button" data-urut="jenis">Jenis gangguan</button></th>
+                    <th scope="col"><button type="button" data-urut="waktu_kejadian">Tanggal kejadian</button></th>
+                    <th scope="col"><button type="button" data-urut="status">Status</button></th>
+                  </tr>
+                </thead>
+                <tbody id="baris-laporan"></tbody>
+              </table>
+            </div>
+            <div class="pagination-admin">
+              <button type="button" id="halaman-sebelumnya">Sebelumnya</button>
+              <span id="label-halaman" aria-live="polite"></span>
+              <button type="button" id="halaman-berikutnya">Berikutnya</button>
+            </div>
+          </section>
+        </main>
+        <footer class="admin-footer">&copy; 2026 Portal Bendungan Kota Tarakan</footer>
+      </div>
+    </div>
+    <button type="button" class="admin-overlay" id="overlay-detail" aria-label="Tutup detail laporan" hidden></button>
+    <aside class="detail-drawer" id="panel-detail" aria-labelledby="judul-detail" hidden>
+      <button type="button" class="admin-tombol sekunder" id="tutup-detail">Tutup detail</button>
+      <article>
+        <h2 id="judul-detail">Detail laporan</h2>
+        <dl id="isi-detail"></dl>
+        <div class="peta-admin" id="peta-detail" aria-label="Lokasi laporan"></div>
+        <p id="jarak-bendungan" class="info-admin"></p>
+        <label for="status-baru">Status laporan</label>
+        <select id="status-baru">
+          <option value="Baru">Baru</option>
+          <option value="Diproses">Diproses</option>
+          <option value="Selesai">Selesai</option>
+        </select>
+        <button type="button" class="admin-tombol" id="simpan-status">Simpan status</button>
+        <button type="button" class="admin-tombol bahaya" id="hapus-laporan">Hapus laporan</button>
+        <p id="status-detail" aria-live="polite"></p>
+      </article>
+    </aside>
+    <div class="admin-toast" id="toast-admin" role="status" aria-live="polite" hidden></div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script type="module" src="../js/admin/laporan.js"></script>
+  </body>
+</html>

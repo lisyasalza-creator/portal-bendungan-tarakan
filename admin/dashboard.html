@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Ringkasan pemantauan dan laporan bendungan Tarakan"
+    />
+    <title>Ringkasan Admin - Portal Bendungan Tarakan</title>
+    <link rel="stylesheet" href="../css/admin.css" />
+  </head>
+  <body class="halaman-admin" data-judul="Ringkasan">
+    <a class="lewati" href="#utama">Lewati ke konten utama</a>
+    <div class="admin-app">
+      <aside class="admin-sidebar" id="sidebar-admin">
+        <a class="admin-logo" href="dashboard.html">
+          <img src="../images/logo.jpg" alt="" width="40" height="40" />
+          <span>Portal Bendungan</span>
+        </a>
+        <nav class="sidebar-nav" aria-label="Navigasi admin">
+          <a href="dashboard.html" aria-current="page">
+            <span class="sidebar-ikon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="21" height="21">
+                <path d="M4 13h7V4H4zm9 7h7V11h-7zM4 20h7v-5H4zm9-11h7V4h-7z" fill="currentColor" />
+              </svg>
+            </span>
+            <span>Ringkasan</span>
+          </a>
+          <a href="laporan.html">
+            <span class="sidebar-ikon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="21" height="21">
+                <path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7m-7 4h7" fill="none" stroke="currentColor" stroke-width="1.8" />
+              </svg>
+            </span>
+            <span>Laporan</span>
+          </a>
+          <a href="bendungan.html">
+            <span class="sidebar-ikon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="21" height="21">
+                <path d="M3 19h18M5 18l3-12h8l3 12M8 11h8m-7 4h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span>Bendungan</span>
+          </a>
+          <a href="riwayat.html">
+            <span class="sidebar-ikon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="21" height="21">
+                <path d="M4 19V5m0 14h16M7 15l4-5 3 2 5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span>Riwayat bulanan</span>
+          </a>
+          <a href="pengaturan.html">
+            <span class="sidebar-ikon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="21" height="21">
+                <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm0-12v2m0 13v2m9-8h-2M5 12H3m15.36-6.36-1.42 1.42M7.06 16.94l-1.42 1.42m12.72 0-1.42-1.42M7.06 7.06 5.64 5.64" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span>Pengaturan</span>
+          </a>
+        </nav>
+        <div class="sidebar-bawah">
+          <button
+            type="button"
+            class="tombol-ciutkan"
+            id="ciutkan-sidebar"
+            aria-expanded="true"
+            aria-label="Ciutkan sidebar"
+          >
+            <span class="sidebar-ikon" aria-hidden="true">⇤</span>
+            <span>Ciutkan sidebar</span>
+          </button>
+        </div>
+      </aside>
+      <button
+        type="button"
+        class="admin-overlay"
+        id="overlay-sidebar"
+        aria-label="Tutup navigasi"
+        hidden
+      ></button>
+      <div class="admin-main">
+        <header class="admin-topbar">
+          <button
+            type="button"
+            class="tombol-menu-admin"
+            id="buka-sidebar"
+            aria-label="Buka navigasi"
+            aria-expanded="false"
+            aria-controls="sidebar-admin"
+          >
+            ☰
+          </button>
+          <p class="judul-topbar" id="judul-topbar" aria-hidden="true"></p>
+          <label class="pencarian-cepat">
+            <span aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              id="pencarian-cepat"
+              placeholder="Cari laporan..."
+              aria-label="Pencarian cepat laporan"
+            />
+          </label>
+          <div class="topbar-aksi">
+            <button
+              type="button"
+              class="tombol-topbar"
+              id="tema-toggle"
+              aria-label="Ganti tema"
+              title="Ganti tema"
+            >
+              ◐
+            </button>
+            <button
+              type="button"
+              class="tombol-topbar tombol-notifikasi"
+              id="notifikasi-baru"
+              aria-label="Laporan baru"
+              title="Laporan baru"
+            >
+              ♧
+              <span class="badge-notifikasi" id="jumlah-baru">0</span>
+            </button>
+            <div class="profil-wrap">
+              <button
+                type="button"
+                class="profil-tombol"
+                id="profil-toggle"
+                aria-expanded="false"
+                aria-controls="menu-profil"
+              >
+                <span class="avatar-inisial" id="avatar-admin">A</span>
+                <span class="profil-nama">
+                  <span id="nama-admin">Admin</span>
+                  <span>Administrator</span>
+                </span>
+              </button>
+              <div class="profil-menu" id="menu-profil" hidden>
+                <p id="email-admin"></p>
+                <a href="pengaturan.html">Pengaturan profil</a>
+                <button type="button" class="tombol-keluar" id="keluar-admin">
+                  Keluar dari akun
+                </button>
+              </div>
+            </div>
+          </div>
+        </header>
+        <main class="admin-konten" id="utama">
+          <section aria-labelledby="sapaan-admin">
+            <div class="sapaan-admin">
+              <div>
+                <h1 id="sapaan-admin">
+                  Selamat datang, <span id="nama-sapaan">Admin</span>
+                </h1>
+                <p id="tanggal-hari-ini"></p>
+              </div>
+              <a class="admin-tombol" href="laporan.html">Lihat laporan</a>
+            </div>
+            <p class="admin-loading" id="status-dashboard" aria-live="polite">
+              Memuat ringkasan...
+            </p>
+            <div class="admin-grid-kartu" id="kartu-statistik"></div>
+          </section>
+          <section class="admin-bagian admin-grid-dua" aria-label="Daftar ringkas">
+            <article class="admin-kartu">
+              <h2>Laporan Masuk Terbaru</h2>
+              <div class="admin-table-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Kode Tiket</th>
+                      <th scope="col">Lokasi Bendungan</th>
+                      <th scope="col">Jenis Gangguan</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Kelola</th>
+                    </tr>
+                  </thead>
+                  <tbody id="laporan-terbaru"></tbody>
+                </table>
+              </div>
+            </article>
+            <article class="admin-kartu">
+              <h2>Kondisi Bendungan</h2>
+              <p class="info-admin">Status empat titik pantau.</p>
+              <ul class="daftar-kondisi" id="daftar-kondisi-bendungan"></ul>
+            </article>
+          </section>
+        </main>
+        <footer class="admin-footer">
+          &copy; 2026 Portal Bendungan Kota Tarakan
+        </footer>
+      </div>
+    </div>
+    <div class="admin-toast" id="toast-admin" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="../js/admin/dashboard.js"></script>
+  </body>
+</html>
